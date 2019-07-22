@@ -1,8 +1,5 @@
 # Welcome to the vali-ah-backend wiki!
 
-### CSS framework
-
-This project uses **[React Strap](https://reactstrap.github.io/)**
 
 ### Mockup Tool
 
