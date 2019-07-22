@@ -1,4 +1,4 @@
-# Link Github with Pivotal Tracker Project Board
+ # I. Link Github with Pivotal Tracker Project Board
 
 ## Description
 
@@ -25,12 +25,8 @@ The integration was then configured to work for ```vali-ah``` project by:
 - Selecting ```vali-ah``` under projects to modify.
 - Selecting ```andela/vali-ah-backend``` under Github Organizations and Repositories.
 
-## Reference:
 
-https://www.pivotaltracker.com/help/articles/github_integration/#how-to-create-a-github-integration
-
-
-# Link GitHub with Slack
+# II. Link GitHub with Slack
 
 ## Description
 Activities made on GitHub will automatically show up as updates in the dedicated Slack channel (vali-bots, same as the one used for the PT updates)
@@ -43,7 +39,7 @@ Activities made on GitHub will automatically show up as updates in the dedicated
 5. On the page that comes up, search for the vali-bots channel in the search field and click on the ```Add Github Integration```.
 6. Copy the Webhook URL generated, proceed to Github, go to ```settings```, click on ```Webhooks``` and complete the process.
 
-# Link Pivotal Tracker Board with Slack
+# III. Link Pivotal Tracker Board with Slack
 
 ## Description
 
@@ -64,7 +60,8 @@ The following steps were taken to setup the integration:
 
 ## Reference:
 
-https://sparksolutions.co/2016/01/slack-integrations-guide-github-pivotal-tracker-circle-ci-heroku-rollbar/
+- https://sparksolutions.co/2016/01/slack-integrations-guide-github-pivotal-tracker-circle-ci-heroku-rollbar/
+- https://www.pivotaltracker.com/help/articles/github_integration/#how-to-create-a-github-integration
 
 
 
