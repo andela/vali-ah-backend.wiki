@@ -1,3 +1,31 @@
+## Branch naming convention
+`ft-user-signup-12345678`
+`ch-setup-database-12345678`
+`bg-fix-database-bug-12345678`
+
+## PR title convention
+`#12345678 Setup database using sequelize`, not `#12345678 Setup Database using Sequelize` or `#12345678 setup database using sequelize`
+
+## Commit message convention
+```
+feat|chore|fix(<scope>): [commit summary in a few words] - Commit header. Should be less than or equal to 50 characters. Must be in lowercase and in an active voice e.g. `create database schema` instead of `created database schema`. The scope should be a "noun" e.g `database`, `authentication`, `comments` not `user signin and signup`. It should also be a maximum of 2 words.
+<!---New Line---!>
+- commit body 1 in as many words as you want. The bulk of the commit description should be here. You can also have as many bullet points as you want. They must all be in lowercase expect abbreviations, class names etc. For instance, `- create JWT for users in User.js model`. Must also be in lowercase and in an active voice e.g. `- create JWT for users in User.js model` instead of `- created JWT for users in User.js model`.
+<!---New Line---!>
+[Finishes|Starts|Fixes [#StoryId]] - Commit footer.
+```
+e.g.
+```
+feat(authentication): implement user signup and sign in endpoints
+
+- create user model
+- create signup route
+- create sign in route
+- setup JWT token in authorization middleware
+
+[Finishes #12345678]
+```
+
 ## File imports
 Leave a new line between relative and absolute imports with absolute imports coming first e.g
 
@@ -11,7 +39,7 @@ import users from '../models/users';
 ```
 
 ## Whitespace
-Leave a new line before return statements e.g.
+* Leave a new line before return statements e.g.
 
 ```javascript
 export default (sequelize, DataTypes) => {
@@ -42,7 +70,7 @@ export default (sequelize, DataTypes) => {
 };
 ```
 
-Declare variables at the beginning of a function, leave a new line, write your logic, leave a new line and write the return statement
+* Declare variables at the beginning of a function, leave a new line, write your logic, leave a new line and write the return statement
 
 ```javascript
   async sendMail(type) {
@@ -54,7 +82,7 @@ Declare variables at the beginning of a function, leave a new line, write your l
   }
 ```
 
-Leave new lines around keys that occur multiple times in JSDoc. Also, leave new lines after function definitions
+* Leave new lines around keys that occur multiple times in JSDoc. Also, leave new lines after function definitions
 
 ```javascript
   /**
@@ -69,6 +97,39 @@ Leave new lines around keys that occur multiple times in JSDoc. Also, leave new 
    *
    * @return {object} - status of event executed
    */
+```
+
+* Separate test logic with white space. Leave white space around `describe` blocks. Leave white space between `it` or `test` blocks
+
+```javascript
+  it('should not return stack trace with specified error for production', async () => {
+    // declare and assign variables
+    process.env.NODE_ENV = 'production';
+    error.status = 403;
+
+    // leave a new line and then create test logic
+    errorHandler(error, request, response, next);
+
+    // leave a new line and then check test result
+    response.status.should.eql(403);
+    response.body.status.should.eql('error');
+    response.body.error.message.should.eql('Error');
+    response.body.error.should.not.have.property('trace');
+  });
+  // leave a new line between test blocks
+
+  it('should return stack trace with specified error for development', async () => {
+    process.env.NODE_ENV = 'development';
+    error.status = 403;
+
+    errorHandler(error, request, response, next);
+
+    response.status.should.eql(403);
+    response.body.status.should.eql('error');
+    response.body.error.message.should.eql('Error');
+    response.body.error.should.have.property('trace');
+  });
+
 ```
 
 ## JSDoc
