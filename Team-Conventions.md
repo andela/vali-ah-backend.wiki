@@ -102,6 +102,7 @@ Leave new lines around keys that occur multiple times in JSDoc. Also, leave new 
    */
 ```
 ## Logic
+* Comparing values to null
 
 ```javascript
 if (createdUser === null)
@@ -124,6 +125,12 @@ and
 if (createdUser)
 ```
 instead.
+
+* Use destructuring as much as possible.
+* If something needs to be done before a value is inserted in the database, use hooks. For instance, encrypting passwords before inserting a user into the database can be done in a Sequelize hook.
+* Error messages should be in Sentence case, not lowercase e.g `You are not yet registered` over `you are not yet registered`.
+* Anything that takes in `request`, `response`, and `next` is a middleware, not a service.
+
 ## Miscellaneous
 * All `async` functions must be in a `try/catch`. Also, use `async/await` throughout the codebase. `.then` isn't allowed.
 * The `.env` file should be updated with most recent values before each commit. I don't want to see stripped values in the `.env.example` file.
