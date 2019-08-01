@@ -26,6 +26,30 @@ feat(authentication): implement user signup and sign in endpoints
 [Finishes #12345678]
 ```
 
+## API Response Structure
+
+### Success
+
+```javascript
+{
+  "status": "success",
+  "data": {...} | [...],
+  "message": "optional message"
+}
+```
+
+### Error
+
+```javascript
+{
+  "status": "error",
+  "error": {
+   message: "error message",
+   trace: "optional trace"
+  },
+}
+```
+
 ## File imports
 Leave a new line between relative and absolute imports with absolute imports coming first e.g
 
@@ -188,6 +212,7 @@ if (createdUser)
 instead.
 
 * Use destructuring as much as possible.
+* Use optional chaining i.e `const error = response?.error?.message` instead if `const error = response && response.error && response.error.message`. If this doesn't work with our current babel configuration use this plugin, https://babeljs.io/docs/en/babel-plugin-proposal-optional-chaining.
 * If something needs to be done before a value is inserted in the database, use hooks. For instance, encrypting passwords before inserting a user into the database can be done in a Sequelize hook.
 * Error messages should be in Sentence case, not lowercase e.g `You are not yet registered` over `you are not yet registered`.
 * Anything that takes in `request`, `response`, and `next` is a middleware, not a service.
