@@ -27,14 +27,14 @@ feat(authentication): implement user signup and sign in endpoints
 ```
 
 ## API Response Structure
-
+N.B: Messages should be in `Sentence case` not `lowercase` as most people are not used to lowercased messages and this wastes review time.
 ### Success
 
 ```javascript
 {
   "status": "success",
   "data": {...} | [...],
-  "message": "optional message"
+  "message": "Optional message"
 }
 ```
 
@@ -44,7 +44,7 @@ feat(authentication): implement user signup and sign in endpoints
 {
   "status": "error",
   "error": {
-   message: "error message",
+   message: "Error message",
    trace: "optional trace"
   },
 }
