@@ -26,6 +26,27 @@ feat(authentication): implement user signup and sign in endpoints
 [Finishes #12345678]
 ```
 
+## `.env` File Structure
+We use the `sync-dotenv` package to sync our `.env` file with our `.env.example` file. This means that if our `.env` file isn't in the right format, every pull request will have an update to the `.env.example` file. Please use the format below as a guide o your `.env` file. Also, whenever a new variable is added, please update the document to reflect this change. The file should also be properly grouped as shown below:
+
+```
+DATABASE_URL=
+DATABASE_TEST_URL=
+NODE_ENV=
+PORT=
+SECRET_KEY=
+FACEBOOK_APP_ID=
+FACEBOOK_APP_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+TWITTER_API_KEY=
+TWITTER_API_SECRET=
+SESSION_SECRET=
+SENDGRID_API_KEY=
+SENDGRID_EMAIL=
+SENDGRID_ACTIVATION_TEMPLATE=
+```
+
 ## API Response Structure
 N.B: Messages should be in `Sentence case` not `lowercase` as most people are not used to lowercased messages and this wastes review time.
 ### Success
