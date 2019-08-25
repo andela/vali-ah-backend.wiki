@@ -9,6 +9,7 @@
 ## Commit message convention
 ```
 feat|chore|fix(<scope>): [commit summary in a few words] - Commit header. Should be less than or equal to 50 characters. Must be in lowercase and in an active voice e.g. `create database schema` instead of `created database schema`. The scope should be a "noun" e.g `database`, `authentication`, `comments` not `user signin and signup`. It should also be a maximum of 2 words.
+Scope with more than 1 word should also have a dash between them, not space.
 <!---New Line---!>
 - commit body 1 in as many words as you want. The bulk of the commit description should be here. You can also have as many bullet points as you want. They must all be in lowercase expect abbreviations, class names etc. For instance, `- create JWT for users in User.js model`. Must also be in lowercase and in an active voice e.g. `- create JWT for users in User.js model` instead of `- created JWT for users in User.js model`.
 <!---New Line---!>
